@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV – Floating Header</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+
+  <!-- NAVBAR -->
+  <nav id="floatingNav"
+    class="fixed top-3 left-1/2 z-40 w-[92%] max-w-4xl
+           -translate-x-1/2 -translate-y-10 opacity-0 pointer-events-none
+           px-4 py-2 rounded-full shadow-xl flex justify-between items-center
+           bg-white/10 dark:bg-slate-800/30 backdrop-blur-xl
+           border border-white/20 dark:border-white/10
+           text-white transition-all duration-300">
+
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-teal-400/80 shrink-0">
+        <img src="./images/foto.jpg" class="w-full h-full object-cover">
+      </div>
+      <div>
+        <p class="text-sm font-semibold">Alvian Farhat</p>
+        <p class="text-[11px] text-slate-200">Mahasiswa Teknik Informatika</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alvianfarhat5@gmail.com"
+         target="_blank"
+         class="flex items-center gap-2 px-3 py-1.5 rounded-full
+                bg-white/10 hover:bg-teal-500 transition">
+        <span class="iconify text-xl" data-icon="mdi:telegram"></span>
+        <span class="hidden sm:inline text-sm">Kirim Email</span>
+      </a>
+
+      <button id="themeToggle"
+              class="w-10 h-10 flex items-center justify-center rounded-full
+                     bg-white/10 hover:bg-teal-500 transition">
+        <span id="themeIcon" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- WRAPPER -->
+  <div class="min-h-screen flex flex-col items-center px-4 py-10">
+
+    <!-- CARD UTAMA -->
+    <div class="w-full max-w-4xl rounded-2xl shadow-2xl bg-white dark:bg-slate-900 overflow-hidden">
+
+      <!-- HEADER -->
+      <header class="md:hidden bg-slate-800 dark:bg-slate-800/60 text-white px-6 py-8 
+                    border-b border-white/10 backdrop-blur-xl">
+
+        <!-- ICON – AVATAR – ICON -->
+        <div class="flex items-center justify-between mb-6">
+
+          <!-- THEME BUTTON (LEFT) -->
+          <button id="headerThemeBtnMobile"
+            class="w-10 h-10 rounded-full flex items-center justify-center
+                  bg-white/10 hover:bg-teal-500 transition">
+            <span id="headerThemeIconMobile" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+          </button>
+
+          <!-- AVATAR CENTER -->
+          <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-teal-400 to-sky-400 p-[3px]">
+            <img src="./images/foto.jpg" class="w-full h-full object-cover rounded-full">
+          </div>
+
+          <!-- EMAIL BUTTON (RIGHT) -->
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alvianfarhat5@gmail.com"
+            target="_blank"
+            class="w-10 h-10 rounded-full flex items-center justify-center
+                  bg-white/10 hover:bg-teal-500 transition">
+            <span class="iconify text-xl" data-icon="mdi:telegram"></span>
+          </a>
+
+        </div>
+
+        <!-- NAMA + JABATAN -->
+        <h1 class="text-3xl font-bold text-center">Alvian Farhat</h1>
+        <p class="text-center text-slate-300 mt-1 text-sm">
+          Mahasiswa Teknik Informatika
+        </p>
+
+        <!-- GARIS TEAL -->
+        <div class="w-20 h-[3px] bg-teal-400 rounded-full mx-auto mt-2 mb-6"></div>
+
+        <!-- KONTAK MOBILE -->
+        <div class="flex flex-col gap-3 items-center text-xs">
+
+          <span class="flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full w-max">
+            <span class="iconify text-teal-300" data-icon="mdi:email-outline"></span>
+            alvianfarhat5@gmail.com
+          </span>
+
+          <span class="flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full w-max">
+            <span class="iconify text-teal-300" data-icon="mdi:phone-outline"></span>
+            +62 812-3468-3428
+          </span>
+
+          <span class="flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full w-max">
+            <span class="iconify text-teal-300" data-icon="mdi:map-marker-outline"></span>
+            Malang, Indonesia
+          </span>
+
+        </div>
+
+      </header>
+
+
+      <!-- ========================= -->
+      <!-- ⭐ HEADER DESKTOP (>= md) ⭐ -->
+      <!-- ========================= -->
+      <header id="heroCard" class="hidden md:block">
+        <div id="blackCard"
+          class="px-8 py-10 flex flex-row gap-6 relative 
+                text-white bg-slate-800 dark:bg-slate-800/60 
+                backdrop-blur-xl border-b border-white/10">
+
+          <!-- FOTO & TEKS -->
+          <div class="flex items-start gap-6 flex-1">
+
+            <!-- FOTO -->
+            <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-teal-400 to-sky-400 p-[3px] shrink-0">
+              <img src="./images/foto.jpg"
+                  class="w-full h-full object-cover rounded-full">
+            </div>
+
+            <!-- NAMA + INFO -->
+            <div>
+              <h1 class="text-4xl font-bold">Alvian Farhat</h1>
+
+              <p class="text-slate-200 mt-1 text-base">
+                Mahasiswa Teknik Informatika
+              </p>
+
+              <div class="w-16 h-1 bg-teal-400 rounded-full mt-1 mb-2"></div>
+
+              <!-- KONTAK DESKTOP -->
+              <div class="flex flex-wrap gap-3 text-xs">
+
+                <span class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full">
+                  <span class="iconify text-teal-300" data-icon="mdi:email-outline"></span>
+                  alvianfarhat5@gmail.com
+                </span>
+
+                <span class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full">
+                  <span class="iconify text-teal-300" data-icon="mdi:phone-outline"></span>
+                  +62 812-3468-3428
+                </span>
+
+                <span class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full">
+                  <span class="iconify text-teal-300" data-icon="mdi:map-marker-outline"></span>
+                  Malang, Indonesia
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- TOMBOL DI KANAN -->
+          <div class="absolute top-6 right-8 flex items-center gap-3">
+
+            <!-- EMAIL -->
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alvianfarhat5@gmail.com"
+              target="_blank"
+              class="flex items-center gap-2 px-4 py-1.5 rounded-full
+                    bg-white/10 hover:bg-teal-500 transition">
+              <span class="iconify text-white" data-icon="mdi:telegram"></span>
+              <span class="hidden sm:inline">Kirim Email</span>
+            </a>
+
+            <!-- THEME BUTTON -->
+            <button id="headerThemeBtn"
+              class="w-10 h-10 rounded-full flex items-center justify-center
+                    bg-white/10 hover:bg-teal-500 transition">
+              <span id="headerThemeIcon" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+            </button>
+
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN MULAI DI SINI… -->
+      <main class="px-8 py-10">
+    <!-- GRID 2 KOLOM -->
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+
+      <!-- KOLOM KIRI -->
+      <div class="space-y-12">
+
+        <!-- Tentang Saya -->
+        <section id="tentang" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold text-slate-800 dark:text-slate-100">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20
+                        flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:account"></span>
+            </span>
+            Tentang Saya
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 text-justify">
+            Saya adalah mahasiswa Informatika yang sedang mendalami Data Sains. Saya tertarik pada cara data dapat memberikan gambaran dan solusi terhadap berbagai permasalahan. Saat ini saya belajar Python, SQL, visualisasi data, dan konsep machine learning dasar. Saya suka menganalisis pola, memahami insight, dan membuat data lebih mudah dipahami.
+          </p>
+        </section>
+
+
+        <!-- Pendidikan -->
+        <section id="pendidikan" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold text-slate-800 dark:text-slate-100">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20
+                        flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:school-outline"></span>
+            </span>
+            Pendidikan
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="space-y-6 text-sm">
+
+            <!-- S1 -->
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">S1 Teknik Informatika</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2023 – Sekarang
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">Universitas Muhammadiyah Malang</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Fokus pada pengembangan perangkat lunak, data sains, analisis data, dan pengembangan aplikasi web & mobile.
+                </p>
+              </div>
+            </div>
+
+            <!-- SMA -->
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">SMAN 1 Bangkalan</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2020 – 2023
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">MIPA</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Mendalami ilmu eksakta untuk memperkuat kemampuan analitis dan pemecahan masalah.
+                </p>
+              </div>
+            </div>
+
+            <!-- SMP -->
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">SMPN 1 Labang</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2017 – 2020
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">Umum</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Memperkuat dasar akademik serta keterampilan sosial melalui kegiatan sekolah dan organisasi.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- Pengalaman -->
+        <section id="pengalaman" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold text-slate-800 dark:text-slate-100">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20
+                        flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:briefcase-outline"></span>
+            </span>
+            Pengalaman
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="space-y-6 text-sm">
+
+            <!-- Web Developer -->
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">Web Developer</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2025 – Sekarang
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">Proyek Pribadi</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Membuat website responsif dengan desain modern dan performa yang baik.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Developer -->
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">Mobile Developer</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2024 – Sekarang
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">Proyek Pribadi</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Mengembangkan aplikasi sederhana dengan fokus pada UI/UX serta fungsi inti.
+                </p>
+              </div>
+            </div>
+
+            <!-- Minecraft Developer -->
+            <div class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <span class="iconify text-teal-400 text-xl"
+                      data-icon="material-symbols:radio-button-checked"></span>
+                <span class="flex-1 w-[2px] bg-slate-300 dark:bg-slate-700 mt-1"></span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between">
+                  <p class="font-semibold">Minecraft Developer</p>
+                  <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
+                    2018 – 2019
+                  </span>
+                </div>
+
+                <p class="text-teal-600 text-xs mt-1">LuckyNetwork</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 text-justify">
+                  Mengembangkan mode permainan dan meningkatkan pengalaman pemain.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- KOLOM KANAN -->
+      <div class="space-y-12">
+
+        <!-- Skills -->
+        <section id="skills" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:laptop"></span>
+            </span>
+            Kemampuan Teknis
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="space-y-4 text-sm">
+            <div>
+              <div class="flex justify-between mb-1"><span>HTML & CSS</span><span>80%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full w-[80%] bg-emerald-500 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1"><span>JavaScript</span><span>75%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full w-[75%] bg-lime-500 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1"><span>PHP</span><span>70%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full w-[70%] bg-yellow-500 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1"><span>Python</span><span>85%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full w-[85%] bg-emerald-500 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1"><span>Java</span><span>90%</span></div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div class="h-full w-[90%] bg-sky-500 rounded-full"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- Kemampuan Lain -->
+        <section id="kemampuan-lain" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:format-list-checks"></span>
+            </span>
+            Kemampuan Lain
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="flex flex-wrap gap-3 text-xs">
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Microsoft Office</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Desain Grafis</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Komunikasi</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Kerja Tim</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Problem Solving</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Manajemen Waktu</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Analisis Data Dasar</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Public Speaking</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Critical Thinking</span>
+            <span class="px-4 py-2 rounded-full bg-slate-200 hover:bg-teal-500 hover:text-white hover:scale-110 transition-all cursor-default dark:bg-slate-700 hover:dark:bg-teal-500">Adaptability</span>
+          </div>
+        </section>
+
+
+        <!-- Proyek -->
+        <section id="proyek" class="hover-section p-1 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:tools"></span>
+            </span>
+            Proyek
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="space-y-6 text-sm">
+
+            <div class="flex gap-4">
+              <div class="mt-[2px]">
+                <div class="w-4 h-4 rounded-full border-2 border-teal-400 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-teal-400"></div>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-semibold">Sistem Perpustakaan Digital</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  Aplikasi mobile untuk peminjaman buku dan penjadwalan peminjaman.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="mt-[2px]">
+                <div class="w-4 h-4 rounded-full border-2 border-teal-400 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-teal-400"></div>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-semibold">Sistem Pemesanan Apotek</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  Aplikasi mobile untuk pemesanan produk kesehatan secara online.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="mt-[2px]">
+                <div class="w-4 h-4 rounded-full border-2 border-teal-400 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-teal-400"></div>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-semibold">Sistem Asistensi Laboratorium</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  Aplikasi desktop untuk manajemen modul, nilai, dan administrasi asistensi.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- Kontak -->
+        <section id="kontak" class="hover-section p-1 space-y-5 transition-all duration-300">
+          <h2 class="flex items-center gap-4 text-lg font-semibold">
+            <span class="hover-icon w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center text-teal-500">
+              <span class="iconify text-2xl" data-icon="mdi:share-variant"></span>
+            </span>
+            Kontak & Sosial Media
+          </h2>
+
+          <div class="w-12 h-[3px] bg-teal-400 rounded-full mt-2 mb-4"></div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.linkedin.com/in/alvian-farhat-428a872bb/"
+              class="w-10 h-10 rounded-full flex items-center justify-center
+                      bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-white
+                      hover:bg-teal-500 hover:text-white transition">
+              <span class="iconify text-xl" data-icon="mdi:linkedin"></span>
+            </a>
+
+            <a href="https://github.com/AlvianFt"
+              class="w-10 h-10 rounded-full flex items-center justify-center
+                      bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-white
+                      hover:bg-teal-500 hover:text-white transition">
+              <span class="iconify text-xl" data-icon="mdi:github"></span>
+            </a>
+
+            <a href="https://www.instagram.com/aalfaa_5"
+              class="w-10 h-10 rounded-full flex items-center justify-center
+                      bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-white
+                      hover:bg-teal-500 hover:text-white transition">
+              <span class="iconify text-xl" data-icon="mdi:instagram"></span>
+            </a>
+
+            <a href="#"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+                      bg-sky-500 text-white hover:bg-sky-600 transition">
+              <span class="iconify text-xl" data-icon="mdi:download"></span> Unduh CV
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+    </div> <!-- END GRID -->
+
+    </main>
+  </div> <!-- END CARD -->
+</div> <!-- END WRAPPER -->
+
+<script>
+  // FLOATING NAVBAR
+  document.addEventListener("DOMContentLoaded", () => {
+    const target = document.getElementById("blackCard");
+    const floatingNav = document.getElementById("floatingNav");
+
+    function updateFloatingNav() {
+      if (!target || !floatingNav) return;
+
+      const rect = target.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      // Scroll minimal supaya navbar tidak muncul saat halaman baru dibuka
+      const scrollThreshold = window.innerWidth < 768 ? 440 : 30;
+
+      const fullyOut = rect.bottom <= 0;
+      const shouldShow = fullyOut && scrollY > scrollThreshold;
+
+      floatingNav.classList.toggle("opacity-100", shouldShow);
+      floatingNav.classList.toggle("translate-y-0", shouldShow);
+      floatingNav.classList.toggle("pointer-events-auto", shouldShow);
+
+      floatingNav.classList.toggle("opacity-0", !shouldShow);
+      floatingNav.classList.toggle("-translate-y-10", !shouldShow);
+      floatingNav.classList.toggle("pointer-events-none", !shouldShow);
+    }
+
+    updateFloatingNav();
+    window.addEventListener("scroll", updateFloatingNav, { passive: true });
+  });
+
+  // THEME TOGGLE
+  const html = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const headerThemeBtn = document.getElementById("headerThemeBtn");
+  const headerThemeIcon = document.getElementById("headerThemeIcon");
+
+  if (localStorage.theme === "dark") {
+    html.classList.add("dark");
+    themeIcon?.setAttribute("data-icon", "mdi:weather-sunny");
+    headerThemeIcon?.setAttribute("data-icon", "mdi:weather-sunny");
+  } else {
+    html.classList.remove("dark");
+    themeIcon?.setAttribute("data-icon", "mdi:weather-night");
+    headerThemeIcon?.setAttribute("data-icon", "mdi:weather-night");
+  }
+
+  function toggleTheme() {
+    const isDark = html.classList.toggle("dark");
+    localStorage.theme = isDark ? "dark" : "light";
+    const newIcon = isDark ? "mdi:weather-sunny" : "mdi:weather-night";
+    themeIcon?.setAttribute("data-icon", newIcon);
+    headerThemeIcon?.setAttribute("data-icon", newIcon);
+  }
+
+  themeToggle?.addEventListener("click", toggleTheme);
+  headerThemeBtn?.addEventListener("click", toggleTheme);
+
+  // HOVER SECTION
+  const icons = document.querySelectorAll('.hover-icon');
+
+  icons.forEach(icon => {
+    const wrapper = icon.closest('.hover-section');
+
+    icon.addEventListener('mouseenter', () => {
+      wrapper.classList.add(
+        'rounded-xl',
+        'border',
+        'dark:border-teal-300/30',
+        'bg-white/20',
+        'dark:bg-slate-700/40',
+        'backdrop-blur-xl',
+        'shadow-xl',
+        'dark:shadow-[0_12px_40px_rgba(94,234,212,0.18)]',
+        'scale-[1.1]',
+        'p-5',
+        'transition-all',
+        'duration-200'
+      );
+    });
+
+    icon.addEventListener('mouseleave', () => {
+      wrapper.classList.remove(
+        'rounded-xl',
+        'border',
+        'dark:border-teal-300/30',
+        'bg-white/20',
+        'dark:bg-slate-700/40',
+        'backdrop-blur-xl',
+        'shadow-xl',
+        'dark:shadow-[0_12px_40px_rgba(94,234,212,0.18)]',
+        'scale-[1.1]',
+        'p-5',
+        'transition-all',
+        'duration-200'
+      );
+    });
+  });
+</script>
+
