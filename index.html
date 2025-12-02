@@ -20,7 +20,7 @@
     class="fixed top-3 left-1/2 z-40 w-[92%] max-w-4xl
            -translate-x-1/2 -translate-y-10 opacity-0 pointer-events-none
            px-4 py-2 rounded-full shadow-xl flex justify-between items-center
-           bg-white/10 dark:bg-slate-800/30 backdrop-blur-xl
+           bg-slate-800/80 dark:bg-slate-200/20 backdrop-blur-xl
            border border-white/20 dark:border-white/10
            text-white transition-all duration-300">
 
@@ -46,7 +46,7 @@
       <button id="themeToggle"
               class="w-10 h-10 flex items-center justify-center rounded-full
                      bg-white/10 hover:bg-teal-500 transition">
-        <span id="themeIcon" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+        <span id="themeIcon" class="text-xl"></span>
       </button>
     </div>
   </nav>
@@ -68,7 +68,7 @@
           <button id="headerThemeBtnMobile"
             class="w-10 h-10 rounded-full flex items-center justify-center
                   bg-white/10 hover:bg-teal-500 transition">
-            <span id="headerThemeIconMobile" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+            <span id="headerThemeIconMobile" class="text-xl"></span>
           </button>
 
           <!-- AVATAR CENTER -->
@@ -184,7 +184,7 @@
             <button id="headerThemeBtn"
               class="w-10 h-10 rounded-full flex items-center justify-center
                     bg-white/10 hover:bg-teal-500 transition">
-              <span id="headerThemeIcon" class="iconify text-xl" data-icon="mdi:weather-night"></span>
+              <span id="headerThemeIcon" class="text-xl"></span>
             </button>
 
           </div>
@@ -243,7 +243,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">S1 Teknik Informatika</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2023 – Sekarang
+                    2023–Sekarang
                   </span>
                 </div>
 
@@ -266,7 +266,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">SMAN 1 Bangkalan</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2020 – 2023
+                    2020–2023
                   </span>
                 </div>
 
@@ -289,7 +289,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">SMPN 1 Labang</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2017 – 2020
+                    2017–2020
                   </span>
                 </div>
 
@@ -330,7 +330,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">Web Developer</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2025 – Sekarang
+                    2025–Sekarang
                   </span>
                 </div>
 
@@ -353,7 +353,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">Mobile Developer</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2024 – Sekarang
+                    2024–Sekarang
                   </span>
                 </div>
 
@@ -376,7 +376,7 @@
                 <div class="flex items-center justify-between">
                   <p class="font-semibold">Minecraft Developer</p>
                   <span class="px-3 py-[3px] rounded-full bg-slate-200 dark:bg-slate-700 text-[11px]">
-                    2018 – 2019
+                    2018–2019
                   </span>
                 </div>
 
@@ -616,6 +616,7 @@
   });
 
   // THEME TOGGLE
+  // ============= THEME FIX 100% =============
   const html = document.documentElement;
 
   const themeToggle = document.getElementById("themeToggle");
@@ -627,15 +628,17 @@
   const headerThemeBtnMobile = document.getElementById("headerThemeBtnMobile");
   const headerThemeIconMobile = document.getElementById("headerThemeIconMobile");
 
-  function setIcon(el, icon) {
+  // Buat icon baru (dipaksa render ulang oleh Iconify)
+  function setIcon(el, iconName) {
     if (!el) return;
-    el.innerHTML = "";  // kosongkan dulu
+    el.innerHTML = ""; // hapus icon lama (svg lama)
     const span = document.createElement("span");
     span.className = "iconify text-xl";
-    span.setAttribute("data-icon", icon);
+    span.setAttribute("data-icon", iconName);
     el.appendChild(span);
   }
 
+  // Terapkan icon sesuai tema
   function applyTheme() {
     const isDark = html.classList.contains("dark");
     const icon = isDark ? "mdi:weather-sunny" : "mdi:weather-night";
@@ -645,13 +648,14 @@
     setIcon(headerThemeIconMobile, icon);
   }
 
+  // Toggle tema
   function toggleTheme() {
     const isDark = html.classList.toggle("dark");
     localStorage.theme = isDark ? "dark" : "light";
     applyTheme();
   }
 
-  // apply theme saat awal load
+  // Load awal berdasarkan localStorage
   if (localStorage.theme === "dark") {
     html.classList.add("dark");
   } else {
@@ -659,10 +663,12 @@
   }
   applyTheme();
 
-  // listener tombol
+  // Event listener tombol
   themeToggle?.addEventListener("click", toggleTheme);
   headerThemeBtn?.addEventListener("click", toggleTheme);
   headerThemeBtnMobile?.addEventListener("click", toggleTheme);
+
+  // ============= END THEME FIX =============
 
   // HOVER SECTION
   const icons = document.querySelectorAll('.hover-icon');
