@@ -617,31 +617,52 @@
 
   // THEME TOGGLE
   const html = document.documentElement;
+
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
+
   const headerThemeBtn = document.getElementById("headerThemeBtn");
   const headerThemeIcon = document.getElementById("headerThemeIcon");
 
-  if (localStorage.theme === "dark") {
-    html.classList.add("dark");
-    themeIcon?.setAttribute("data-icon", "mdi:weather-sunny");
-    headerThemeIcon?.setAttribute("data-icon", "mdi:weather-sunny");
-  } else {
-    html.classList.remove("dark");
-    themeIcon?.setAttribute("data-icon", "mdi:weather-night");
-    headerThemeIcon?.setAttribute("data-icon", "mdi:weather-night");
+  const headerThemeBtnMobile = document.getElementById("headerThemeBtnMobile");
+  const headerThemeIconMobile = document.getElementById("headerThemeIconMobile");
+
+  function setIcon(el, icon) {
+    if (!el) return;
+    el.innerHTML = "";  // kosongkan dulu
+    const span = document.createElement("span");
+    span.className = "iconify text-xl";
+    span.setAttribute("data-icon", icon);
+    el.appendChild(span);
+  }
+
+  function applyTheme() {
+    const isDark = html.classList.contains("dark");
+    const icon = isDark ? "mdi:weather-sunny" : "mdi:weather-night";
+
+    setIcon(themeIcon, icon);
+    setIcon(headerThemeIcon, icon);
+    setIcon(headerThemeIconMobile, icon);
   }
 
   function toggleTheme() {
     const isDark = html.classList.toggle("dark");
     localStorage.theme = isDark ? "dark" : "light";
-    const newIcon = isDark ? "mdi:weather-sunny" : "mdi:weather-night";
-    themeIcon?.setAttribute("data-icon", newIcon);
-    headerThemeIcon?.setAttribute("data-icon", newIcon);
+    applyTheme();
   }
 
+  // apply theme saat awal load
+  if (localStorage.theme === "dark") {
+    html.classList.add("dark");
+  } else {
+    html.classList.remove("dark");
+  }
+  applyTheme();
+
+  // listener tombol
   themeToggle?.addEventListener("click", toggleTheme);
   headerThemeBtn?.addEventListener("click", toggleTheme);
+  headerThemeBtnMobile?.addEventListener("click", toggleTheme);
 
   // HOVER SECTION
   const icons = document.querySelectorAll('.hover-icon');
