@@ -157,7 +157,7 @@ p {
 }
 
 .nav-logo {
-  font-size: 1.4rem;
+  font-size: 25px;
   font-weight: 700;
   color: var(--text-main);
   text-decoration: none;
@@ -200,6 +200,51 @@ p {
 .nav-link.active::after {
   width: 100%;
 }
+
+/* Floating Theme Toggle Button */
+.theme-floating {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  cursor: pointer;
+  font-size: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+
+  transition: 
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  z-index: 2000;
+}
+
+.theme-floating:hover {
+  transform: scale(1.12);
+}
+
+/* Icon switching */
+.theme-floating .sun { display: none; }
+
+body.dark .theme-floating {
+  background: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark .theme-floating .sun { display: inline-block; }
+body.dark .theme-floating .moon { display: none; }
+
 
 /* Hamburger */
 .hamburger {

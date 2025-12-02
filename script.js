@@ -301,3 +301,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+/* ================================
+   F L O A T I N G   T H E M E   T O G G L E
+================================ */
+
+// Ambil tombolnya
+const themeBtn = document.getElementById("theme-toggle");
+
+// Load mode dari localStorage (jika ada)
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+}
+
+// Event klik toggle
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    // Simpan preferensi user
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+});
+
+
+/* ================================
+   H I D E / S H O W   O N   S C R O L L
+================================ */
+
+let lastScrollPos = 0;
+
+window.addEventListener("scroll", () => {
+    const currentScroll = window.scrollY;
+
+    // Scroll ke bawah → sembunyikan tombol
+    if (currentScroll > lastScrollPos) {
+        themeBtn.style.opacity = "0";
+        themeBtn.style.transform = "scale(0.8)";
+        themeBtn.style.pointerEvents = "none";
+    } 
+    // Scroll ke atas → tampilkan tombol
+    else {
+        themeBtn.style.opacity = "1";
+        themeBtn.style.transform = "scale(1)";
+        themeBtn.style.pointerEvents = "all";
+    }
+
+    lastScrollPos = currentScroll;
+});
